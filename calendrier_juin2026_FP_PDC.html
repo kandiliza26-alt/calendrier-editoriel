@@ -1,0 +1,261 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0d1b2e;--navy2:#13253d;--yellow:#f5c400;--yellow2:#ffd740;
+  --blue:#1a6eb5;--blue2:#2282d4;
+  --green:#1a8a4a;--red:#b52020;--purple:#6b34a8;--orange:#d4620a;
+  --text:#e8eaf0;--text2:#9bacc0;--text3:#5f7a99;
+  --r:8px;--r2:12px;
+}
+body{background:var(--navy);font-family:'Barlow',sans-serif;color:var(--text);padding:0}
+.wrap{padding:1.2rem}
+
+/* HEADER */
+.header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.2rem;gap:1rem;flex-wrap:wrap}
+.title{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:var(--yellow);letter-spacing:2px;line-height:1}
+.subtitle{font-size:13px;color:var(--text2);margin-top:4px}
+
+/* LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text2);background:rgba(255,255,255,.05);padding:4px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.08)}
+.ldot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* WEEK LABELS */
+.week-label{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;color:var(--yellow);text-transform:uppercase;margin:10px 0 5px;padding:4px 10px;background:rgba(245,196,0,.1);border-left:3px solid var(--yellow);border-radius:0 var(--r) var(--r) 0;display:inline-block}
+
+/* GRID */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.day-head{background:var(--navy2);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:6px 4px;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.5px;color:var(--yellow)}
+.cell{background:var(--navy2);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:6px;min-height:100px;cursor:pointer;transition:border-color .15s,background .15s;position:relative;overflow:hidden}
+.cell:hover{border-color:rgba(245,196,0,.4);background:#162033}
+.cell.empty{background:rgba(255,255,255,.02);border-color:transparent;cursor:default;min-height:100px}
+.cell.has-event{border-color:rgba(245,196,0,.35)}
+.cell.week-key{border-color:rgba(26,110,181,.4)}
+
+/* CELL CONTENT */
+.cell-num{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--text2);margin-bottom:3px}
+.event-pill{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.5px;padding:2px 6px;border-radius:99px;display:inline-block;margin-bottom:4px;text-transform:uppercase}
+.ev-challenge{background:rgba(245,196,0,.15);color:var(--yellow);border:1px solid rgba(245,196,0,.3)}
+.ev-gouter{background:rgba(26,138,74,.15);color:#4dba7e;border:1px solid rgba(26,138,74,.3)}
+.ev-offre{background:rgba(26,110,181,.15);color:#5ab4f5;border:1px solid rgba(26,110,181,.3)}
+.ev-urgence{background:rgba(181,32,32,.15);color:#f07070;border:1px solid rgba(181,32,32,.3)}
+
+.formats{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:3px}
+.fmt{font-size:9px;font-weight:600;padding:1px 5px;border-radius:4px;text-transform:uppercase;letter-spacing:.3px}
+.fmt-story{background:rgba(42,130,220,.2);color:#7dc6f5}
+.fmt-reel{background:rgba(180,50,180,.2);color:#e090f0}
+.fmt-post{background:rgba(26,138,74,.2);color:#6dd99a}
+.fmt-carousel{background:rgba(212,98,10,.2);color:#f5a060}
+
+.cell-text{font-size:10px;color:var(--text2);line-height:1.4;margin-top:2px}
+.cell-idea{font-size:9px;color:var(--text3);margin-top:3px;font-style:italic;display:none}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:200;padding:1rem}
+.modal-bg.open{display:flex}
+.modal{background:#162033;border:1px solid rgba(245,196,0,.25);border-radius:var(--r2);padding:1.5rem;max-width:380px;width:100%;max-height:85vh;overflow-y:auto}
+.modal-date{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--yellow);margin-bottom:4px}
+.modal-week{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px}
+.modal-section{margin-bottom:12px}
+.modal-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:5px}
+.modal-val{font-size:13px;color:var(--text);line-height:1.6}
+.modal-idea-box{background:rgba(245,196,0,.06);border:1px solid rgba(245,196,0,.2);border-radius:var(--r);padding:10px 12px;font-size:12px;color:var(--text2);line-height:1.6}
+.modal-goal-box{background:rgba(26,110,181,.08);border:1px solid rgba(26,110,181,.25);border-radius:var(--r);padding:10px 12px;font-size:12px;color:#8ecdf5;line-height:1.6}
+.close-btn{margin-top:14px;width:100%;padding:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);cursor:pointer;font-size:13px;color:var(--text);font-family:'Barlow',sans-serif;transition:background .15s}
+.close-btn:hover{background:rgba(255,255,255,.1)}
+.modal-divider{border:none;border-top:1px solid rgba(255,255,255,.07);margin:12px 0}
+
+/* WEEK THEMES */
+.week-theme-bar{display:flex;align-items:center;gap:10px;margin:8px 0 4px;padding:8px 12px;border-radius:var(--r);background:rgba(255,255,255,.03);border-left:3px solid}
+.wt1{border-color:#f5c400}.wt2{border-color:#1a6eb5}.wt3{border-color:#d4620a}.wt4{border-color:#1a8a4a}.wt5{border-color:#6b34a8}
+.wt-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.5px}
+.wt-sub{font-size:11px;color:var(--text2);margin-top:1px}
+.wt1 .wt-title{color:#f5c400}.wt2 .wt-title{color:#5ab4f5}.wt3 .wt-title{color:#f5a060}.wt4 .wt-title{color:#6dd99a}.wt5 .wt-title{color:#c090f0}
+</style>
+
+<div class="wrap">
+<div class="header">
+  <div>
+    <div class="title">JUIN 2026</div>
+    <div class="subtitle">Fitness Park Plan de Campagne — Calendrier éditorial optimisé</div>
+  </div>
+  <div class="legend">
+    <div class="leg"><div class="ldot" style="background:#7dc6f5"></div>Story</div>
+    <div class="leg"><div class="ldot" style="background:#e090f0"></div>Réel</div>
+    <div class="leg"><div class="ldot" style="background:#6dd99a"></div>Post</div>
+    <div class="leg"><div class="ldot" style="background:#f5a060"></div>Carrousel</div>
+  </div>
+</div>
+
+<div class="cal-grid">
+  <div class="day-head">Lun</div><div class="day-head">Mar</div><div class="day-head">Mer</div>
+  <div class="day-head">Jeu</div><div class="day-head">Ven</div><div class="day-head">Sam</div><div class="day-head">Dim</div>
+</div>
+
+<!-- WEEK 1 -->
+<div class="week-theme-bar wt1">
+  <div><div class="wt-title">🏆 SEMAINE 1 — LANCEMENT DOUBLE ÉVÉNEMENT</div><div class="wt-sub">Challenge Nutrimuscle 2 juin + Offre FA offerts 3-8 juin · Objectif : créer l'engouement & convertir</div></div>
+</div>
+<div class="cal-grid" id="w1"></div>
+
+<!-- WEEK 2 -->
+<div class="week-theme-bar wt2">
+  <div><div class="wt-title">🔥 SEMAINE 2 — TEASER & MONTÉE EN PUISSANCE</div><div class="wt-sub">Hype challenge du 16 juin · Options Ultimate · Partenariat Hack Project · J-7 à J-2</div></div>
+</div>
+<div class="cal-grid" id="w2"></div>
+
+<!-- WEEK 3 -->
+<div class="week-theme-bar wt3">
+  <div><div class="wt-title">⚡ SEMAINE 3 — JOUR J & EXPLOSION DE CONTENU</div><div class="wt-sub">Challenge sportif 16 juin (DJ Serg, Photobooth, Épreuves) · Relances FA offerts 15-30 juin</div></div>
+</div>
+<div class="cal-grid" id="w3"></div>
+
+<!-- WEEK 4 -->
+<div class="week-theme-bar wt4">
+  <div><div class="wt-title">🥳 SEMAINE 4 — GOÛTER CLUB & FIDÉLISATION</div><div class="wt-sub">Goûter 25 juin · Contenus membres & parcours · Maintien offre FA · Preuve sociale</div></div>
+</div>
+<div class="cal-grid" id="w4"></div>
+
+<!-- WEEK 5 -->
+<div class="week-theme-bar wt5">
+  <div><div class="wt-title">⏰ SEMAINE 5 — URGENCE FINALE</div><div class="wt-sub">Derniers jours FA offerts (30 juin) · Maximum de relances · CTA fort</div></div>
+</div>
+<div class="cal-grid" id="w5"></div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <div class="modal-date" id="m-date"></div>
+    <div class="modal-week" id="m-week"></div>
+    <hr class="modal-divider">
+    <div class="modal-section">
+      <div class="modal-label">Formats</div>
+      <div class="formats" id="m-formats"></div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-label">Contenu à publier</div>
+      <div class="modal-val" id="m-content"></div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-label">Objectif du jour</div>
+      <div class="modal-goal-box" id="m-goal"></div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-label">💡 Idée créative</div>
+      <div class="modal-idea-box" id="m-idea"></div>
+    </div>
+    <div class="modal-section" id="m-action-wrap" style="display:none">
+      <div class="modal-label">📞 Action équipe</div>
+      <div class="modal-val" id="m-action" style="font-size:12px;color:var(--text2)"></div>
+    </div>
+    <button class="close-btn" onclick="closeModal()">Fermer</button>
+  </div>
+</div>
+
+<script>
+const data = {
+  w1:[
+    {d:1,formats:['story'],event:null,content:"Story dégustation : ambiance salle + offre Biotech/Nutrimuscle",goal:"Annoncer le challenge du 2 juin, créer l'anticipation",idea:"Story séquentielle 3 slides : (1) 'Demain on fait quoi ?' photo mystère produits, (2) révélation Nutrimuscle + BioTech logos, (3) 'Viens goûter, tu repartiras pas les mains vides 💪'",action:"Relancer tous les adhérents ciblés consommateurs de compléments (export 6 derniers mois)"},
+    {d:2,formats:['story','reel'],event:'🏆 Challenge Nutrimuscle',content:"Live challenge dégustation · Ambiance salle · Offre Biotech/Nutrimuscle · Repost adhérents",goal:"Objectif 1 650€ CA · Créer l'événement · Générer du contenu organique",idea:"RÉEL : 30s d'ambiance du challenge — conseillers en action, dégustations, réactions membres. Montage dynamique avec cut sur la musique. Caption : 'On s'est bien amusés et vous ?'",action:"Proposer les packs adaptés aux objectifs (sèche, masse, énergie, récup). Closer un max sur place."},
+    {d:3,formats:['story','post'],event:'🎯 FA Offerts J1',content:"Lancement offre Frais d'Adhésion Offerts · Visuels officiels FP · Repost adhérents",goal:"Lancer la campagne FA offerts 3-8 juin, toucher un max de prospects",idea:"POST : visuel officiel FA offerts + caption percutante 'Les frais d'adhésion ? On s'en occupe. Toi tu t'occupes juste de venir 💥' + lien en bio. Story : compte à rebours 6 jours",action:"Démarrer campagne relances prospects froids (script : 'On a une offre en ce moment avec les FA offerts...')"},
+    {d:4,formats:['story'],event:null,content:"Témoignage membre · FA offerts rappel · Sondage interactif",goal:"Preuve sociale + engagement communauté",idea:"Story avec sondage : 'Tu t'es déjà donné un objectif fitness que t'as jamais commencé ? 😅' → 2e story : 'C'est justement pour ça qu'on est là. FA offerts jusqu'au 8 juin'"},
+    {d:5,formats:['story'],event:null,content:"Repost adhérents + annonce FA offerts",goal:"Amplifier la portée via repost + maintenir pression sur l'offre",idea:"Story 'Ils ont sauté le pas' : 2-3 reposts membres avec légende 'Et toi c'est pour quand ?'. Ajouter le sticker compte à rebours J-3"},
+    {d:6,formats:['story','reel'],event:null,content:"FA offerts · Ambiance salle · Options Ultimate",goal:"Montrer la salle en action + upsell Ultimate",idea:"RÉEL : 'Une journée à FP PDC' — 20-25s de montage salle : machines, lumières, membres actifs. Finir sur logo FP + 'FA offerts ce week-end' en texte"},
+    {d:7,formats:['story'],event:null,content:"TFA offerts · Récap week-end · Stats",goal:"Garder la dynamique dimanche",idea:"Story chiffres : '🔥 X nouveaux membres cette semaine. Rejoins-les avant demain 23h59.' avec le visuel officiel FA offerts"},
+  ],
+  w2:[
+    {d:8,formats:['story','post'],event:'🚨 FA Offerts DERNIER JOUR',content:"Dernier jour FA offerts 3-8 juin · Maximum de relances · Story urgence",goal:"Closer tous les indécis · Dernier jour = maximum de conversions",idea:"POST urgence : visuel rouge/jaune 'DERNIER JOUR — Après ça les frais reviennent'. Story : compte à rebours heure par heure. 'Tu as jusqu'à ce soir 🔴'",action:"MAXIMUM DE RELANCES AUJOURD'HUI (leads tièdes et chauds). Script chaud : 'l'offre se termine ce soir, on finalise au téléphone si t'as 5 min'"},
+    {d:9,formats:['story'],event:null,content:"Teaser challenge 16 juin J-7 · Repost adhérents",goal:"Lancer la hype du challenge sportif",idea:"Story mystère : silhouette d'un athlète à la barre + 'Le 16 juin, quelque chose d'exceptionnel se prépare à FP PDC... 👀' sans tout dévoiler"},
+    {d:10,formats:['story','carousel'],event:'📣 Annonce Challenge 16',content:"Annonce officielle challenge 16 juin · Détails épreuves · J-6",goal:"Informer la communauté sur les 3 épreuves + créer l'envie de participer",idea:"CARROUSEL 5 slides : (1) Affiche challenge, (2) Épreuve Suspension, (3) Tractions 1 min, (4) Sled Push 50/100kg, (5) 'Récompenses pour les meilleurs + DJ Serg + Photobooth'. Caption : 'FP PDC vs La Valentine 🏆'"},
+    {d:11,formats:['story','reel'],event:null,content:"Partenariat FP PDC x Hack Project · FA offerts rappel",goal:"Notoriété partenariat + maintenir visibilité offre",idea:"RÉEL : 30s coulisses du partenariat — montrer le lieu, l'ambiance, courte interview du partenaire ou d'un membre. Montre que FP PDC s'entoure de qualité"},
+    {d:12,formats:['story'],event:null,content:"Options Ultimate · J-4 challenge · Sondage participation",goal:"Upsell Ultimate + engager les futurs participants",idea:"Story interactive : comparateur Basic vs Ultimate (slide swipe). Puis : sondage 'Tu participes au challenge du 16 ?' Oui 💪 / Pas encore inscrit 👀"},
+    {d:13,formats:['story','reel'],event:null,content:"Témoignage membre Ultimate · Options dispo · J-3 challenge",goal:"Preuve sociale Ultimate + hype challenge",idea:"RÉEL 30s : interview rapide d'un membre Ultimate — 'Pourquoi t'as upgradé ?' Format portrait, lumière naturelle, 1 seule question, réponse spontanée"},
+    {d:14,formats:['story'],event:null,content:"J-2 challenge · Horaires ouverture · Rappel inscription",goal:"Informer sur la logistique de l'événement",idea:"Story info pratique : 'On reste ouvert, on vous attend nombreux le 16 😤' + infos horaires. Ajouter sticker localisation FP PDC"},
+  ],
+  w3:[
+    {d:15,formats:['story','post'],event:'🎯 FA Offerts 15-30 J1',content:"Lancement 2e offre FA offerts 15-30 juin · J-1 challenge · Teaser final",goal:"Lancer la 2e vague FA offerts + créer le FOMO maximum avant le 16",idea:"Story teaser mystère : 'Demain... tout se joue à FP PDC 🔥' + visuel ambiance sombre/dramatique. POST : visuel officiel '8 semaines offertes du 15 au 30 juin'",action:"Démarrer campagne relances prospects Avril/Mai/Juin avec nouveau script FA offerts"},
+    {d:16,formats:['story','reel','post'],event:'⚡ CHALLENGE JOUR J',content:"Challenge sportif FP PDC vs La Valentine · DJ Serg · Photobooth AzurEvent · Épreuves live",goal:"ENGAGEMENT MAXIMUM · Contenu organique · Notoriété locale · Ambiance événement",idea:"Publier EN LIVE : stories au fur et à mesure des épreuves. POST fin de journée : photo podium. RÉEL à tourner sur place : montage dynamique 45s — suspension, tractions, sled push, foule, DJ, photobooth. Caption : 'Vous avez tout déchiré 🔥 FP PDC c'est ça'",action:"TOUTE L'ÉQUIPE : informer chaque adhérent à l'accueil, inviter à participer, encourager le partage RS, capturer MAX de photos/vidéos pour contenu post-événement"},
+    {d:17,formats:['story','carousel'],event:null,content:"Recap challenge 16 · FA offerts · Meilleurs moments",goal:"Capitaliser sur l'énergie du challenge + convertir les indécis",idea:"CARROUSEL 6 slides : les meilleurs moments du challenge en photos (podium, sled push, suspensions, photobooth, ambiance DJ). Caption : 'Le 16 juin on a fait ça... et les FA sont toujours offerts 👀'"},
+    {d:18,formats:['story'],event:null,content:"FA offerts · Résultats challenge · Repost participants",goal:"Maintenir la dynamique post-événement + conversion",idea:"Story résultats : 'Palmarès du challenge 🏆' avec les noms des gagnants de chaque épreuve. Puis : 'Les FA sont toujours offerts jusqu'au 30 juin, profites-en !'"},
+    {d:19,formats:['story','reel'],event:null,content:"Bilan challenge · FOMO · FA offerts",goal:"Dernier contenu événementiel fort · FOMO pour ceux qui n'étaient pas là",idea:"RÉEL final du challenge : montage émotionnel 40s avec les meilleurs moments, les réactions, le podium. Finir sur le logo FP PDC + 'On recommence bientôt ? 👀'. Caption : 'T'étais là ? 🔥'"},
+    {d:20,formats:['story'],event:null,content:"Repost adhérent · FA offerts · Message communauté",goal:"Remerciements + maintenir l'engagement post-challenge",idea:"Story texte : 'Merci à tous ceux qui ont participé, c'était exceptionnel. FP PDC c'est vous 💛' + repost des meilleures photos de participants"},
+    {d:21,formats:['story'],event:null,content:"FA offerts · Repost réel Ultimate · Teaser goûter 25",goal:"Maintien offre FA + preuve sociale",idea:"Story : repost meilleur contenu du challenge + annonce goûter le 25 juin à partir de 17h"},
+  ],
+  w4:[
+    {d:22,formats:['story'],event:null,content:"FA offerts · Repost adhérents · Conseil training",goal:"Preuve sociale + apporter de la valeur",idea:"Story conseil : 'Le conseil training de la semaine 💡' — récupération musculaire. Format carte texte + photo."},
+    {d:23,formats:['story'],event:null,content:"Témoignage membre · FA offerts · Conseil training",goal:"Preuve sociale + apporter de la valeur à la communauté",idea:"Story conseil : 'Le conseil training de la semaine 💡' — conseil simple sur la récupération musculaire ou la nutrition. Format carte texte + photo. Montre l'expertise de l'équipe"},
+    {d:24,formats:['story','post'],event:null,content:"Ambiance club · FA offerts · Annonce goûter 25 juin",goal:"Créer l'envie de venir + préparer le dernier goûter",idea:"POST ambiance : belle photo de la salle en heure de pointe avec caption 'Ce soir à 17h30, la salle est à vous. Et les FA sont toujours offerts 🔥'. Story : compte à rebours goûter demain"},
+    {d:25,formats:['story','reel'],event:'☕ Goûter + FA offerts',content:"Goûter club · FA offerts · Repost adhérents · Nutrimuscle",goal:"Dernier grand événement fidélisation · Conversion des indécis présents",idea:"RÉEL 30s highlights du goûter. Story : 'Tu rates quelque chose si t'es pas là ce soir 👀' en matinée. Après le goûter : story recap avec les visages heureux + rappel FA offerts jusqu'au 30"},
+    {d:26,formats:['story'],event:null,content:"FA offerts J-4 · Repost adhérents · Conseil nutrition",goal:"Maintenir la pression sur l'offre + apporter de la valeur",idea:"Story valeur : 'La nutrition autour de l'entraînement : 3 règles simples 🥗' format éducatif. Montre que FP PDC c'est plus qu'une salle. Finir par un rappel FA offerts discret"},
+    {d:27,formats:['story','post','reel'],event:null,content:"Réel zoom parcours adhérent · FA offerts J-3",goal:"Contenu de fond fort · Fidélisation · Inspire à rejoindre",idea:"POST + RÉEL : 'Un mois dans leur vie' — portrait d'un membre (avec accord). 45s de montage : avant/après mindset, progression, motivation. C'est le contenu le plus puissant pour convertir les indécis",action:"Relancer les leads tièdes : 'Je te rappelle suite à ton passage, il nous reste 3 jours sur l'offre FA offerts'"},
+    {d:28,formats:['story'],event:null,content:"FA offerts J-2 · Repost adhérents · Urgence",goal:"Monter la pression sur les derniers indécis",idea:"Story urgence douce : 'J-2 avant la fin de l'offre. On a encore quelques créneaux pour t'accompagner 👊' avec le visuel officiel et le sticker compte à rebours"},
+  ],
+  w5:[
+    {d:29,formats:['story'],event:'🔴 FA Offerts J-1',content:"Avant-dernier jour FA offerts · Urgence · Repost adhérents",goal:"Maximum d'urgence · Relances leads chauds",idea:"Story J-1 : 'DEMAIN C'EST FINI. Les frais d'adhésion reviennent dès le 1er juillet. Profite encore 24h 🔴' Visuel choc, texte court, lien en bio",action:"Relancer TOUS les leads chauds aujourd'hui. Script : 'l'offre se termine demain, on finalise au téléphone si t'as 5 min'"},
+    {d:30,formats:['story','post'],event:'🔴 FA Offerts DERNIER JOUR',content:"DERNIER JOUR FA offerts · CTA maximal · Repost adhérents · Clôture de mois",goal:"Closer un maximum · Dernier push · Clôture de la campagne juin",idea:"POST fort : 'AUJOURD'HUI C'EST LE DERNIER JOUR 🔴 Après ça, les frais reviennent. C'est maintenant ou jamais.' Story toutes les 2h avec compte à rebours. Soir : story bilan mois + teaser juillet",action:"MAXIMUM DE RELANCES. Vérifier toutes les relances reprogrammées. Closer les indécis restants."},
+  ]
+};
+
+const weekLabels={w1:"Semaine 1 — Lancement double événement",w2:"Semaine 2 — Teaser & montée en puissance",w3:"Semaine 3 — Jour J & explosion de contenu",w4:"Semaine 4 — Goûter club & fidélisation",w5:"Semaine 5 — Urgence finale"};
+const fmtLabels={story:'Story',reel:'Réel',post:'Post',carousel:'Carrousel'};
+const fmtClass={story:'fmt-story',reel:'fmt-reel',post:'fmt-post',carousel:'fmt-carousel'};
+
+function renderWeek(weekId, days, offset=0){
+  const grid=document.getElementById(weekId);
+  for(let i=0;i<offset;i++){const e=document.createElement('div');e.className='cell empty';grid.appendChild(e);}
+  days.forEach(day=>{
+    const cell=document.createElement('div');
+    let cls='cell';
+    if(day.event) cls+=' has-event';
+    cell.className=cls;
+    let html=`<div class="cell-num">${day.d}</div>`;
+    if(day.event) html+=`<div class="event-pill ev-${getEvClass(day.event)}">${day.event}</div>`;
+    html+='<div class="formats">';
+    day.formats.forEach(f=>{ html+=`<span class="fmt ${fmtClass[f]}">${fmtLabels[f]}</span>`; });
+    html+='</div>';
+    const short=day.content.length>60?day.content.slice(0,57)+'…':day.content;
+    html+=`<div class="cell-text">${short}</div>`;
+    cell.innerHTML=html;
+    cell.onclick=()=>openModal(day,weekId);
+    grid.appendChild(cell);
+  });
+  const total=offset+days.length;
+  const rem=(7-total%7)%7;
+  for(let i=0;i<rem;i++){const e=document.createElement('div');e.className='cell empty';grid.appendChild(e);}
+}
+
+function getEvClass(ev){
+  if(ev.includes('Challenge')||ev.includes('JOUR J')||ev.includes('⚡')) return 'challenge';
+  if(ev.includes('Goûter')||ev.includes('☕')) return 'gouter';
+  if(ev.includes('FA Offerts J1')||ev.includes('FA Offerts 15')) return 'offre';
+  if(ev.includes('DERNIER')||ev.includes('🔴')||ev.includes('J-1')) return 'urgence';
+  return 'offre';
+}
+
+renderWeek('w1', data.w1, 0);
+renderWeek('w2', data.w2, 0);
+renderWeek('w3', data.w3, 0);
+renderWeek('w4', data.w4, 0);
+renderWeek('w5', data.w5, 0);
+
+function openModal(day, weekId){
+  document.getElementById('m-date').textContent='Lundi '+day.d+' juin 2026';
+  document.getElementById('m-week').textContent=weekLabels[weekId]||'';
+  const fmt=document.getElementById('m-formats');
+  fmt.innerHTML='';
+  day.formats.forEach(f=>{const s=document.createElement('span');s.className='fmt '+fmtClass[f];s.textContent=fmtLabels[f];fmt.appendChild(s);});
+  document.getElementById('m-content').textContent=day.content;
+  document.getElementById('m-goal').textContent=day.goal;
+  document.getElementById('m-idea').textContent=day.idea;
+  const aw=document.getElementById('m-action-wrap');
+  if(day.action){aw.style.display='block';document.getElementById('m-action').textContent=day.action;}
+  else{aw.style.display='none';}
+  document.getElementById('modal-bg').classList.add('open');
+}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open');}
+document.getElementById('modal-bg').addEventListener('click',e=>{if(e.target===document.getElementById('modal-bg'))closeModal();});
+</script>
